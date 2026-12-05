@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapúa University School of Medicine — Year 1 (MLY3) ePortfolio</title>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            mapua: {
+              red: '#8B151B',
+              crimson: '#A6192E',
+              dark: '#5E0D12',
+              gold: '#C9A227',
+              goldlight: '#FBF5E3',
+              ivory: '#FAF8F5',
+              sand: '#F4F1EA',
+              charcoal: '#1C1917'
+            }
+          },
+          boxShadow: {
+            'editorial': '0 10px 30px -5px rgba(28, 25, 23, 0.06), 0 4px 10px -2px rgba(28, 25, 23, 0.03)',
+            'gold-glow': '0 8px 24px -4px rgba(201, 162, 39, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F1EA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CFC2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8B151B;
+    }
+    .dropzone-active {
+      border-color: #8B151B !important;
+      background-color: #FDF2F2 !important;
+      transform: scale(1.008);
+      box-shadow: 0 10px 25px -5px rgba(139, 21, 27, 0.15);
+    }
+    .editorial-paper-bg {
+      background-color: #FAF8F5;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(139, 21, 27, 0.045) 0px, transparent 48%),
+        radial-gradient(at 100% 12%, rgba(201, 162, 39, 0.065) 0px, transparent 42%),
+        radial-gradient(rgba(139, 21, 27, 0.03) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .course-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .course-card:hover {
+      box-shadow: 0 16px 40px -8px rgba(139, 21, 27, 0.11), 0 4px 14px -2px rgba(28, 22, 18, 0.05);
+    }
+    mark.search-highlight {
+      background-color: #FEF08A;
+      color: #713F12;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      textarea {
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        min-height: 80px !important;
+      }
+      header, section, article {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="editorial-paper-bg text-stone-800 font-sans antialiased selection:bg-mapua-red selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Artifact Lightbox / Preview Modal -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/75 backdrop-blur-sm p-4 no-print" role="dialog" aria-modal="true" onclick="if(event.target===this) closePreviewModal()">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-stone-200/90">
+      <div class="px-6 py-4 bg-gradient-to-r from-mapua-ivory to-white border-b border-stone-200 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modal-badge" class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-mapua-red/10 text-mapua-red shrink-0">FILE</span>
+          <h3 id="modal-title" class="text-sm sm:text-base font-bold font-serif text-stone-900 truncate">Artifact Preview</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="modal-download-btn" href="#" download class="hidden px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-stone-900 hover:bg-stone-800 text-white transition">
+            Download
+          </a>
+          <button type="button" onclick="closePreviewModal()" class="p-2 rounded-xl text-stone-500 hover:text-mapua-red hover:bg-red-50 transition" aria-label="Close modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="modal-body" class="p-4 sm:p-6 overflow-auto flex-1 flex items-center justify-center bg-stone-100/80 min-h-[300px]">
+        <!-- Dynamic preview injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Top Academic Header -->
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 shadow-xs no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-mapua-red to-mapua-dark text-mapua-gold border border-mapua-gold/50 flex items-center justify-center font-serif font-extrabold text-lg shadow-xs shrink-0">
+          M
+        </div>
+        <div class="min-w-0">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-mapua-red truncate">Mapúa University School of Medicine</div>
+          <div class="text-sm font-bold font-serif text-stone-900 truncate">Year 1 (MLY3) MD ePortfolio</div>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1.5 bg-mapua-sand p-1 rounded-2xl border border-stone-200/80">
+        <a href="#search-filter-hub" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-stone-700 hover:bg-white hover:text-mapua-red transition">Subjects</a>
+        <a href="#overview-outcomes" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-stone-700 hover:bg-white hover:text-mapua-red transition">DISCOVER</a>
+        <a href="#student-details" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-stone-700 hover:bg-white hover:text-mapua-red transition">Student Profile</a>
+        <a href="#export-controls" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-stone-700 hover:bg-white hover:text-mapua-red transition">Export &amp; Print</a>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden sm:flex flex-col items-end">
+          <div class="text-[11px] font-semibold text-stone-500">Completion: <span id="nav-progress-text" class="text-mapua-red font-bold">0%</span></div>
+          <div class="w-28 h-1.5 bg-stone-200 rounded-full overflow-hidden mt-1">
+            <div id="nav-progress-bar" class="h-full bg-gradient-to-r from-mapua-red to-mapua-gold rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-mapua-red hover:bg-mapua-dark text-white text-xs font-semibold shadow-xs transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>Print PDF</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header id="top" class="relative overflow-hidden bg-gradient-to-br from-[#4F090D] via-mapua-red to-[#851319] text-white border-b-4 border-mapua-gold shadow-lg">
+    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#C9A227 1px, transparent 1px); background-size: 24px 24px;"></div>
+    <div class="absolute -right-24 -top-24 w-[28rem] h-[28rem] rounded-full bg-mapua-gold/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-24 -bottom-32 w-80 h-80 rounded-full bg-black/25 blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-11 sm:py-16 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/25 backdrop-blur-xs border border-mapua-gold/60 text-amber-200 text-xs font-semibold tracking-widest uppercase mb-5 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-mapua-gold animate-pulse"></span>
+            Official Academic &amp; Reflective Portfolio
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-tight font-serif leading-[1.15] text-white drop-shadow-xs">
+            Doctor of Medicine ePortfolio <span class="text-mapua-gold italic font-semibold">— Year 1 (MLY3)</span>
+          </h1>
+          <p class="mt-3 text-base sm:text-xl text-amber-100/95 font-medium tracking-wide flex items-center gap-2">
+            <span class="w-6 h-[1.5px] bg-mapua-gold inline-block"></span>
+            Mapúa University School of Medicine
+          </p>
+          <p class="mt-4 text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
+            Curated by <strong id="hero-student-name" class="text-amber-200 font-semibold">Hannah Alyssa Villarazo Planas, RPm, CHRA</strong> • Guided by the <strong>Mapúa SOM DISCOVER Principles</strong>. Explore each dedicated subject workspace, upload clinical &amp; creative artifacts, and document reflective growth.
+          </p>
+        </div>
+
+        <!-- Quick Stats Card -->
+        <div class="bg-black/30 backdrop-blur-md border border-mapua-gold/40 rounded-3xl p-6 shrink-0 lg:w-80 shadow-gold-glow">
+          <div class="flex items-center justify-between text-xs font-semibold text-amber-200 uppercase tracking-wider mb-4">
+            <span>Portfolio Telemetry</span>
+            <span id="storage-status-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[11px]">Auto-Saved</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+              <div id="stat-courses" class="text-2xl font-extrabold font-serif text-white">8</div>
+              <div class="text-[11px] text-white/75 mt-0.5">Courses</div>
+          <div class="grid grid-cols-2 gap-2.5 text-center">
+            <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+              <div id="stat-courses" class="text-2xl font-extrabold font-serif text-white">8</div>
+              <div class="text-[11px] text-white/75 mt-0.5">Courses</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+              <div id="stat-artifacts" class="text-2xl font-extrabold font-serif text-mapua-gold">0</div>
+              <div class="text-[11px] text-white/75 mt-0.5">Artifacts</div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3.5 border-t border-white/15 flex items-center justify-between text-xs text-white/85">
+            <span id="storage-mode-label">Cloud Sync &amp; Local Storage</span>
+            <span id="storage-size-text" class="font-mono text-amber-200">Ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Published / Visitor Mode Banner (Shown when viewing published portfolio or locked mode) -->
+  <div id="published-mode-banner" class="hidden bg-stone-900 text-amber-100 border-b border-mapua-gold/40 px-4 py-2.5 text-xs no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded-md bg-mapua-gold text-mapua-dark font-extrabold uppercase tracking-wider text-[10px]">Published View</span>
+        <span>You are viewing the published ePortfolio. All uploaded artifacts and reflections are visible below.</span>
+      </div>
+      <button type="button" onclick="togglePublishedViewMode(false)" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition">
+        Switch to Edit Mode
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Wrapper -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 space-y-9">
+
+    <!-- 1. Dedicated Aesthetic Search, Subject Selector & Multi-Dimensional Filter Bar -->
+    <section id="search-filter-hub" class="glass-card rounded-3xl shadow-editorial border border-stone-200/90 p-6 sm:p-7 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-stone-200/70">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-mapua-red">Subject Workspace &amp; Explorer</span>
+          <h2 class="text-xl sm:text-2xl font-bold font-serif text-stone-900 mt-0.5">Dedicated Course Sections</h2>
+          <p class="text-xs sm:text-sm text-stone-500 mt-1">Select a subject pill below to open its dedicated workspace, or search across reflections, artifacts, and DISCOVER principles.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 sm:w-72">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="portfolio-search-input" type="text" placeholder="Search subjects, reflections, files..." oninput="handleFilterChange()" class="w-full pl-10 pr-8 py-2.5 rounded-2xl border border-stone-300 bg-white text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red transition" />
+            <button id="clear-search-btn" type="button" onclick="clearSearchInput()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-mapua-red p-1" aria-label="Clear search">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <select id="discover-filter-select" onchange="handleFilterChange()" aria-label="Filter by DISCOVER Principle" class="px-3.5 py-2.5 rounded-2xl border border-stone-300 bg-white text-xs font-semibold text-stone-700 focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red">
+            <option value="all">All DISCOVER Principles</option>
+            <option value="Diversity">Diversity</option>
+            <option value="Innovation">Innovation</option>
+            <option value="Sustainability">Sustainability</option>
+            <option value="Compassion">Compassion</option>
+            <option value="Ownership">Ownership</option>
+            <option value="Volunteerism">Volunteerism</option>
+            <option value="Equity">Equity</option>
+            <option value="Respect">Respect</option>
+          </select>
+
+          <select id="status-filter-select" onchange="handleFilterChange()" aria-label="Filter by Completion Status" class="px-3.5 py-2.5 rounded-2xl border border-stone-300 bg-white text-xs font-semibold text-stone-700 focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red">
+            <option value="all">All Statuses</option>
+            <option value="has-artifacts">Has Uploaded Artifacts</option>
+            <option value="has-reflections">Has Reflections</option>
+            <option value="needs-attention">Needs Attention</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dedicated Subject Switcher Pills -->
+      <div class="mt-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Select Subject Workspace (1–8)</span>
+          <span id="filter-match-counter" class="text-xs font-semibold text-mapua-red">Showing Subject 1 of 8</span>
+        </div>
+        <div id="subject-filter-chips" class="flex flex-wrap gap-2">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dedicated Subject Workspace Container -->
+    <section id="courses-container" class="space-y-8">
+      <!-- Dedicated Subject Card(s) injected dynamically -->
+    </section>
+
+    <!-- 3. Student Details Card -->
+    <section id="student-details" class="glass-card rounded-3xl shadow-editorial border border-stone-200/90 overflow-hidden print-break-inside-avoid">
+      <div class="px-6 py-4.5 bg-gradient-to-r from-mapua-dark via-mapua-red to-[#7A1218] text-white flex items-center justify-between border-b-2 border-mapua-gold">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-mapua-gold">Candidate Profile</span>
+          <h2 class="text-lg sm:text-xl font-bold font-serif">Student Details &amp; 2 × 2 Identification</h2>
+        </div>
+        <span class="text-xs text-amber-100/80 hidden sm:inline">Auto-saved locally</span>
+      </div>
+
+      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Form Fields -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="sm:col-span-2">
+            <label for="student-fullName" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Full Name</label>
+            <input id="student-fullName" type="text" oninput="updateStudentField('fullName', this.value)" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red transition" />
+          </div>
+
+          <div>
+            <label for="student-studentNumber" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Student Number</label>
+            <input id="student-studentNumber" type="text" placeholder="e.g., 2026-123456" oninput="updateStudentField('studentNumber', this.value)" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red transition" />
+          </div>
+
+          <div>
+            <label for="student-yearLevel" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Year Level</label>
+            <input id="student-yearLevel" type="text" oninput="updateStudentField('yearLevel', this.value)" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red transition" />
+          </div>
+
+          <div>
+            <label for="student-email" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Email Address</label>
+            <input id="student-email" type="email" placeholder="name@mymail.mapua.edu.ph" oninput="updateStudentField('email', this.value)" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red transition" />
+          </div>
+
+          <div>
+            <label for="student-dateSubmitted" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Date Submitted</label>
+            <input id="student-dateSubmitted" type="date" oninput="updateStudentField('dateSubmitted', this.value)" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red transition" />
+          </div>
+        </div>
+
+        <!-- 2x2 Photo Upload Box -->
+        <div class="lg:col-span-4 flex flex-col items-center justify-center bg-mapua-ivory/80 rounded-2xl p-5 border border-stone-200/90">
+          <div class="text-xs font-bold uppercase tracking-wider text-stone-600 mb-3">Professional 2 × 2 Photo</div>
+          <div id="photo-preview-frame" onclick="document.getElementById('student-photo-input').click()" class="w-40 h-40 rounded-2xl border-2 border-dashed border-stone-300 hover:border-mapua-red bg-white flex flex-col items-center justify-center overflow-hidden cursor-pointer transition group shadow-xs">
+            <img id="student-photo-img" src="" alt="Student 2x2 Photo" class="hidden w-full h-full object-cover" />
+            <div id="student-photo-placeholder" class="text-center p-4">
+              <svg class="w-8 h-8 text-stone-400 group-hover:text-mapua-red mx-auto mb-1.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span class="text-xs font-semibold text-stone-600 block">Upload 2 × 2 Photo</span>
+              <span class="text-[10px] text-stone-400 block mt-0.5">JPG, PNG, WebP</span>
+            </div>
+          </div>
+          <input id="student-photo-input" type="file" accept="image/*" class="hidden" onchange="handleStudentPhotoUpload(event)" />
+          <div class="mt-3 flex items-center gap-2 no-print">
+            <button type="button" onclick="document.getElementById('student-photo-input').click()" class="px-3 py-1.5 rounded-xl bg-white border border-stone-300 hover:border-mapua-red text-xs font-semibold text-stone-700 hover:text-mapua-red transition">
+              Choose Image
+            </button>
+            <button id="remove-photo-btn" type="button" onclick="removeStudentPhoto()" class="hidden px-3 py-1.5 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700 hover:bg-red-100 transition">
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Mapúa SOM DISCOVER Principles Reference -->
+    <section id="overview-outcomes" class="glass-card rounded-3xl shadow-editorial border border-stone-200/90 overflow-hidden print-break-inside-avoid">
+      <div class="p-5 sm:p-6 bg-gradient-to-r from-mapua-ivory via-white to-amber-50/30 border-b border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-mapua-red">Institutional Framework</span>
+          <h2 class="text-lg sm:text-xl font-bold font-serif text-stone-900">Mapúa SOM DISCOVER Principles</h2>
+          <p class="text-xs text-stone-500 mt-0.5">Core humanistic, innovative, and socially accountable values integrated across all eight Year 1 courses.</p>
+        </div>
+        <button type="button" onclick="toggleDiscoverDrawer()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-stone-300 hover:border-mapua-red text-xs font-semibold text-stone-700 hover:text-mapua-red transition self-start sm:self-auto no-print">
+          <span id="discover-toggle-label">Collapse Principles</span>
+          <svg id="discover-toggle-icon" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+
+      <div id="discover-drawer-body" class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- DISCOVER cards injected dynamically -->
+      </div>
+    </section>
+
+    <!-- 5. Export, Backup & Submission Controls -->
+    <section id="export-controls" class="glass-card rounded-3xl shadow-editorial border border-stone-200/90 p-6 sm:p-8 no-print">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-mapua-red">Publish &amp; Share Portfolio</span>
+          <h2 class="text-lg sm:text-xl font-bold font-serif text-stone-900 mt-0.5">Publish Live, Download Standalone Website &amp; Print</h2>
+          <p class="text-xs sm:text-sm text-stone-500 mt-1 max-w-2xl">
+            Your uploaded artifacts and reflections are automatically synced to the cloud when published here, or you can download a <strong>Self-Contained Published HTML Website</strong> with every image, PDF, link, and reflection embedded inside so anyone opening your published link can immediately view all artifacts.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button type="button" onclick="exportPublishedStandaloneHTML()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-mapua-red to-mapua-dark hover:opacity-95 text-white text-xs font-semibold shadow-sm border border-mapua-gold/50 transition">
+            <svg class="w-4 h-4 text-mapua-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+            Download Published Website (.html)
+          </button>
+
+          <button type="button" onclick="togglePublishedViewMode()" id="toggle-preview-mode-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-semibold transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>Preview as Visitor</span>
+          </button>
+
+          <button type="button" onclick="exportPortfolioJSON()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold shadow-xs transition">
+            <svg class="w-4 h-4 text-mapua-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Export JSON Backup
+          </button>
+
+          <button type="button" onclick="document.getElementById('import-json-input').click()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-stone-300 hover:border-mapua-red text-stone-700 hover:text-mapua-red text-xs font-semibold transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            Import JSON
+          </button>
+          <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" onchange="importPortfolioJSON(event)" />
+
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-mapua-red hover:bg-mapua-dark text-white text-xs font-semibold shadow-xs transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Print / Save PDF
+          </button>
+
+          <button type="button" onclick="confirmResetPortfolio()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-semibold transition">
+            Reset All
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white/70 py-6 text-center text-xs text-stone-500 no-print">
+    <p class="font-semibold text-stone-700">Mapúa University School of Medicine — Doctor of Medicine ePortfolio (Year 1 / MLY3)</p>
+    <p class="mt-1">Guided by the Mapúa SOM DISCOVER Principles • Published Portfolio &amp; Cloud Sync Enabled</p>
+  </footer>
+
+  <!-- Embedded Published Snapshot (Populated automatically when exporting standalone published HTML) -->
+  <script id="embedded-published-state" type="application/json">null</script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.__cloudSync = {
+      enabled: false,
+      db: null,
+      auth: null,
+      user: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'default-app-id',
+      isApplyingRemote: false
+    };
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) return;
+
+        window.__cloudSync.db = db;
+        window.__cloudSync.auth = auth;
+        window.__cloudSync.user = user;
+        window.__cloudSync.enabled = true;
+
+        const modeLabel = document.getElementById('storage-mode-label');
+        if (modeLabel) modeLabel.textContent = 'Published Cloud Sync';
+
+        // Listen to public shared portfolio metadata & artifacts so any visitor sees uploaded artifacts after publishing
+        const metaDocRef = doc(db, 'artifacts', window.__cloudSync.appId, 'public', 'data', 'eportfolio_public', 'main_profile');
+        onSnapshot(metaDocRef, (snap) => {
+          if (!snap.exists()) return;
+          const remoteData = snap.data();
+          if (remoteData && remoteData.payload && typeof window.__applyRemotePortfolioMeta === 'function') {
+            window.__applyRemotePortfolioMeta(remoteData.payload);
+          }
+        }, (err) => {
+          console.warn('Cloud profile sync warning:', err);
+        });
+
+        const artifactsColRef = collection(db, 'artifacts', window.__cloudSync.appId, 'public', 'data', 'eportfolio_artifacts');
+        onSnapshot(artifactsColRef, (snapshot) => {
+          const remoteArtifacts = [];
+          snapshot.forEach(docSnap => {
+            remoteArtifacts.push(docSnap.data());
+          });
+          if (typeof window.__applyRemoteArtifacts === 'function') {
+            window.__applyRemoteArtifacts(remoteArtifacts);
+          }
+        }, (err) => {
+          console.warn('Cloud artifacts sync warning:', err);
+        });
+      } catch (e) {
+        console.warn('Running in offline/standalone mode:', e);
+      }
+    }
+
+    window.__saveToCloud = async function(state) {
+      const cs = window.__cloudSync;
+      if (!cs.enabled || !cs.db || !cs.user || cs.isApplyingRemote) return;
+
+      try {
+        // Store student details, reflections, and lightweight links in main_profile doc (< 1MB)
+        const lightSections = {};
+        Object.keys(state.sections).forEach(subId => {
+          const sec = state.sections[subId];
+          lightSections[subId] = {
+            reflections: sec.reflections || [],
+            personalStatement: sec.personalStatement || '',
+            cvExternalLink: sec.cvExternalLink || '',
+            artifactOrder: (sec.artifacts || []).map(a => a.id)
+          };
+        });
+
+        const metaPayload = JSON.stringify({
+          student: state.student,
+          activeCourseTabs: state.activeCourseTabs,
+          sections: lightSections,
+          updatedAt: Date.now()
+        });
+
+        await setDoc(doc(cs.db, 'artifacts', cs.appId, 'public', 'data', 'eportfolio_public', 'main_profile'), {
+          payload: metaPayload,
+          updatedAt: Date.now()
+        });
+
+        // Store each artifact in its own public Firestore document so images/PDFs stay under the 1MB per-doc limit and load reliably for all visitors
+        for (const subId of Object.keys(state.sections)) {
+          const arts = state.sections[subId].artifacts || [];
+          for (let idx = 0; idx < arts.length; idx++) {
+            const art = arts[idx];
+            const serializedArt = JSON.stringify({ ...art, subId, orderIndex: idx });
+            if (new Blob([serializedArt]).size < 920000) {
+              await setDoc(doc(cs.db, 'artifacts', cs.appId, 'public', 'data', 'eportfolio_artifacts', art.id), {
+                id: art.id,
+                subId,
+                orderIndex: idx,
+                payload: serializedArt,
+                updatedAt: Date.now()
+              });
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Cloud sync write skipped:', err);
+      }
+    };
+
+    window.__deleteFromCloudArtifact = async function(artifactId) {
+      const cs = window.__cloudSync;
+      if (!cs.enabled || !cs.db || !cs.user) return;
+      try {
+        const { deleteDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+        await deleteDoc(doc(cs.db, 'artifacts', cs.appId, 'public', 'data', 'eportfolio_artifacts', artifactId));
+      } catch (e) {
+        console.warn('Cloud delete warning:', e);
+      }
+    };
+
+    initCloudSync();
+  </script>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS: MAPÚA SOM DISCOVER PRINCIPLES & YEAR 1 (MLY3) COURSES
+    // =========================================================================
+    const DISCOVER_PRINCIPLES = [
+      {
+        name: 'Diversity',
+        letter: 'D',
+        color: 'bg-purple-50 text-purple-800 border-purple-200',
+        badge: 'bg-purple-100 text-purple-800 border-purple-200',
+        description: 'Values inclusion and representation of individuals from various backgrounds, cultures, abilities, and perspectives.'
+      },
+      {
+        name: 'Innovation',
+        letter: 'I',
+        color: 'bg-amber-50 text-amber-800 border-amber-200',
+        badge: 'bg-amber-100 text-amber-800 border-amber-200',
+        description: 'Showcases creative and forward-thinking approaches, practices, and technologies that enrich the learning experience.'
+      },
+      {
+        name: 'Sustainability',
+        letter: 'S',
+        color: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        description: 'Emphasizes the social and ecological determinants and fosters responsible and equitable development.'
+      },
+      {
+        name: 'Compassion',
+        letter: 'C',
+        color: 'bg-rose-50 text-rose-800 border-rose-200',
+        badge: 'bg-rose-100 text-rose-800 border-rose-200',
+        description: 'Cultivation of empathy, kindness, and a genuine concern for the wellbeing and dignity of others.'
+      },
+      {
+        name: 'Ownership',
+        letter: 'O',
+        color: 'bg-red-50 text-red-800 border-red-200',
+        badge: 'bg-red-100 text-red-800 border-red-200',
+        description: 'Promotes responsibility, accountability, and active engagement in the learning process.'
+      },
+      {
+        name: 'Volunteerism',
+        letter: 'V',
+        color: 'bg-teal-50 text-teal-800 border-teal-200',
+        badge: 'bg-teal-100 text-teal-800 border-teal-200',
+        description: 'Altruistic acts of service that contribute to the health and wellbeing of communities.'
+      },
+      {
+        name: 'Equity',
+        letter: 'E',
+        color: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        badge: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+        description: 'Addresses disparities and ensures fair and just opportunities for all.'
+      },
+      {
+        name: 'Respect',
+        letter: 'R',
+        color: 'bg-sky-50 text-sky-800 border-sky-200',
+        badge: 'bg-sky-100 text-sky-800 border-sky-200',
+        description: 'Recognizing and valuing the inherent dignity and perspectives of others.'
+      }
+    ];
+
+    const COURSES_DATA = [
+      {
+        id: 'anatomy-histology',
+        number: 1,
+        title: 'Anatomy and Histology',
+        shortTitle: 'Anatomy & Histology',
+        tagline: 'Human Structure, Microscopic Architecture & Anatomical Artistry',
+        iconPath: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
+        subsections: [
+          {
+            id: 'anat-creative',
+            sectionTitle: 'Awards and/or Creative Outputs',
+            discover: ['Innovation', 'Ownership', 'Respect'],
+            description: 'Showcases creative outputs that demonstrate understanding of human structure and function (e.g., anatomical models, drawings, and educational materials).',
+            prompts: [
+              'What strengths or values does this output reflect?',
+              'How did I use creativity to deepen understanding or share knowledge?',
+              'How does this connect with my goals as a health leader or innovator?'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'human-physiology',
+        number: 2,
+        title: 'Human Physiology',
+        shortTitle: 'Human Physiology',
+        tagline: 'Homeostasis, Organ Systems & Dynamic Physiological Mechanisms',
+        iconPath: 'M13 10V3L4 14h7v7l9-11h-7z',
+        subsections: [
+          {
+            id: 'physio-creative',
+            sectionTitle: 'Awards and/or Creative Outputs',
+            discover: ['Innovation', 'Ownership', 'Sustainability'],
+            description: 'Demonstrates understanding of physiological processes using dynamic and creative formats (e.g., simulations, diagrams, animated presentations).',
+            prompts: [
+              'What strengths or values does this output reflect?',
+              'How did I use creativity to deepen understanding or share knowledge?',
+              'How does this connect with my goals as a health leader or innovator?'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'biochemistry-molecular-biology',
+        number: 3,
+        title: 'Biochemistry and Molecular Biology',
+        shortTitle: 'Biochemistry & Mol. Bio',
+        tagline: 'Metabolic Pathways, Cellular Energetics & Molecular Foundations',
+        iconPath: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z',
+        subsections: [
+          {
+            id: 'biochem-creative',
+            sectionTitle: 'Awards and/or Creative Outputs',
+            discover: ['Innovation', 'Equity', 'Ownership'],
+            description: 'Highlights creative representations of molecular and cellular mechanisms (e.g., concept maps, pathway visuals, educational tools).',
+            prompts: [
+              'What strengths or values does this output reflect?',
+              'How did I use creativity to deepen understanding or share knowledge?',
+              'How does this connect with my goals as a health leader or innovator?'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'foundations-clinical-medicine',
+        number: 4,
+        title: 'Foundations in Clinical Medicine',
+        shortTitle: 'Foundations in Clinical Med',
+        tagline: 'Clinical Reasoning, History Taking & Early Patient Encounters',
+        iconPath: 'M9 12h6m-3-3v6m-7 4h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+        subsections: [
+          {
+            id: 'fcm-cases',
+            tabLabel: '4A: Case Studies & Presentations',
+            sectionTitle: 'Case Studies and/or Presentations',
+            discover: ['Ownership', 'Compassion', 'Respect'],
+            description: 'Applies clinical reasoning through case presentations and write-ups based on simulations or early patient encounters.',
+            prompts: [
+              'What did I learn from analyzing this case?',
+              'How did this experience shape my clinical or public health reasoning?',
+              'How does this prepare me to work with patients and communities?'
+            ]
+          },
+          {
+            id: 'fcm-logs',
+            tabLabel: '4B: Case Logs',
+            sectionTitle: 'Case Logs',
+            discover: ['Ownership', 'Compassion', 'Respect'],
+            description: 'Documents skills performed and learning experiences in clinical simulations and interactions (e.g., task trainers, simulated/real patients).',
+            prompts: [
+              'What skills or competencies did I begin developing in this activity?',
+              'What did I learn about patient care, professionalism, or communication?',
+              'How did I feel during and after the encounter or simulation?'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'preventive-community-medicine',
+        number: 5,
+        title: 'Preventive and Community Medicine',
+        shortTitle: 'Preventive & Community Med',
+        tagline: 'Population Health, Social Accountability & Health Promotion',
+        iconPath: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+        subsections: [
+          {
+            id: 'pcm-creative',
+            tabLabel: '5A: Awards & Creative Outputs',
+            sectionTitle: 'Awards and/or Creative Outputs',
+            discover: ['Compassion', 'Respect', 'Volunteerism', 'Equity'],
+            description: 'Reflects social accountability and community health development through creative or recognized outputs (e.g., advocacy essays, posters, role-plays).',
+            prompts: [
+              'What strengths or values does this output reflect?',
+              'How did I use creativity to deepen understanding or share knowledge?',
+              'How does this connect with my goals as a health leader or innovator?'
+            ]
+          },
+          {
+            id: 'pcm-cases',
+            tabLabel: '5B: Case Studies & Presentations',
+            sectionTitle: 'Case Studies and/or Presentations',
+            discover: ['Sustainability', 'Equity', 'Volunteerism', 'Innovation'],
+            description: 'Applies public health concepts to community scenarios through case studies and presentations (e.g., situational analysis, health promotion plans).',
+            prompts: [
+              'What did I learn from analyzing this case?',
+              'How did this experience shape my clinical or public health reasoning?',
+              'How does this prepare me to work with patients and communities?'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'medical-ethics-professionalism',
+        number: 6,
+        title: 'Medical Ethics and Professionalism',
+        shortTitle: 'Medical Ethics & Prof.',
+        tagline: 'Bioethics, Physician Identity & Professional Formation',
+        iconPath: 'M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3',
+        subsections: [
+          {
+            id: 'mep-creative',
+            tabLabel: '6A: Awards & Creative Outputs',
+            sectionTitle: 'Awards and/or Creative Outputs',
+            discover: ['Compassion', 'Respect', 'Volunteerism', 'Equity'],
+            description: 'Reflects ethical awareness and professionalism through creative or recognized outputs (e.g., advocacy essays, posters, role-plays).',
+            prompts: [
+              'What strengths or values does this output reflect?',
+              'How did I use creativity to deepen understanding or share knowledge?',
+              'How does this connect with my goals as a health leader or innovator?'
+            ]
+          },
+          {
+            id: 'mep-profdev',
+            tabLabel: '6B: Professional Development',
+            sectionTitle: 'Professional Development',
+            discover: ['Ownership', 'Innovation', 'Diversity', 'Sustainability'],
+            description: 'Documents acquisition of elective skills and certifications relevant to professional readiness (e.g., microcredentials, technology proficiency, language skills).',
+            prompts: [
+              'What specific competency did I gain or improve?',
+              'How did I overcome challenges or apply feedback?',
+              'How will this contribute to my future practice or career path?'
+            ]
+          },
+          {
+            id: 'mep-cv-ps',
+            tabLabel: '6C: CV & Personal Statement',
+            sectionTitle: 'Curriculum Vitae and Personal Statement',
+            discover: ['Compassion', 'Ownership', 'Respect', 'Volunteerism'],
+            description: "A professional CV and narrative or multimedia that articulates the student's values, career goals, and aspirations as a future physician.",
+            isSpecialCVSection: true,
+            sampleCvUrl: 'https://tinyurl.com/y5d7888s',
+            prompts: [
+              'What core values do I bring into medical school?',
+              'How does my identity shape my journey toward becoming a physician?',
+              'How do I envision contributing to health systems and underserved communities?'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'research-ebm-informatics',
+        number: 7,
+        title: 'Research, EBM, and Medical Informatics',
+        shortTitle: 'Research, EBM & Informatics',
+        tagline: 'Scientific Inquiry, Evidence-Based Medicine & Health Innovation',
+        iconPath: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+        subsections: [
+          {
+            id: 'research-innovation',
+            sectionTitle: 'Research and Innovation',
+            discover: ['Innovation', 'Ownership', 'Respect', 'Sustainability'],
+            description: 'Captures student involvement in research and innovation activities (e.g., proposals, protocols, abstracts, presentations) and the specific roles played in collaborative inquiry.',
+            prompts: [
+              'What research or evidence-based skills did I gain?',
+              'How might I use research to improve patient or community outcomes?',
+              'What did I learn about collaboration and scientific inquiry?'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'community-service-learning',
+        number: 8,
+        title: 'Community Service Learning',
+        shortTitle: 'Community Service Learning',
+        tagline: 'Service Partnerships, Civic Empathy & Real-World Medical Impact',
+        iconPath: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
+        subsections: [
+          {
+            id: 'csl-service',
+            sectionTitle: 'Service, Learning, and Reflection',
+            discover: ['Diversity', 'Innovation', 'Sustainability', 'Compassion', 'Ownership', 'Volunteerism', 'Equity', 'Respect'],
+            description: 'Bridging the gap between theory and practice by applying concepts from across the curriculum to meaningful service activities and partnerships.',
+            prompts: [
+              'What did I learn during this academic year that I applied to the activities?',
+              'What did I learn from my activities that I will bring in my future practice as a full-fledged physician?'
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & PERSISTENCE (INDEXEDDB + LOCALSTORAGE FALLBACK)
+    // =========================================================================
+    const DB_NAME = 'MapuaSOM_ePortfolio_YL1_DB';
+    const STORE_NAME = 'portfolio_store';
+    const STATE_KEY = 'mapua_yl1_portfolio_state_v2';
+
+    function createDefaultState() {
+      const sections = {};
+      COURSES_DATA.forEach(course => {
+        course.subsections.forEach(sub => {
+          sections[sub.id] = {
+            artifacts: [],
+            reflections: sub.prompts.map(() => ''),
+            personalStatement: '',
+            cvExternalLink: ''
+          };
+        });
+      });
+
+      return {
+        student: {
+          fullName: 'Hannah Alyssa Villarazo Planas, RPm, CHRA',
+          studentNumber: '',
+          yearLevel: 'Year 1 (MLY3) — Doctor of Medicine',
+          email: '',
+          dateSubmitted: new Date().toISOString().split('T')[0],
+          photoDataUrl: ''
+        },
+        activeCourseTabs: {
+          'foundations-clinical-medicine': 'fcm-cases',
+          'preventive-community-medicine': 'pcm-creative',
+          'medical-ethics-professionalism': 'mep-creative'
+        },
+        sections
+      };
+    }
+
+    let portfolioState = createDefaultState();
+    let isPublishedViewerMode = false;
+    let filterState = {
+      search: '',
+      courseId: 'anatomy-histology',
+      discover: 'all',
+      status: 'all'
+    };
+    let discoverExpanded = true;
+    let saveTimer = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function loadStateFromStorage() {
+      // 1. Check if this file was exported as a self-contained Published Website with embedded snapshot
+      try {
+        const embeddedEl = document.getElementById('embedded-published-state');
+        if (embeddedEl && embeddedEl.textContent && embeddedEl.textContent.trim() !== 'null') {
+          const embeddedData = JSON.parse(embeddedEl.textContent);
+          if (embeddedData && typeof embeddedData === 'object') {
+            mergeLoadedState(embeddedData);
+            isPublishedViewerMode = true;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Embedded state parse skipped:', e);
+      }
+
+      // 2. Otherwise check IndexedDB
+      try {
+        const db = await openDB();
+        const saved = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.get(STATE_KEY);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        if (saved && typeof saved === 'object') {
+          mergeLoadedState(saved);
+          return;
+        }
+      } catch (e) {
+        // Fallback to localStorage
+      }
+
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (raw) {
+          mergeLoadedState(JSON.parse(raw));
+        }
+      } catch (e) {
+        console.warn('Could not read saved state:', e);
+      }
+    }
+
+    function mergeLoadedState(saved) {
+      const base = createDefaultState();
+      if (saved.student) {
+        base.student = { ...base.student, ...saved.student };
+      }
+      if (saved.activeCourseTabs) {
+        base.activeCourseTabs = { ...base.activeCourseTabs, ...saved.activeCourseTabs };
+      }
+      if (saved.sections) {
+        Object.keys(base.sections).forEach(subId => {
+          if (saved.sections[subId]) {
+            base.sections[subId] = {
+              ...base.sections[subId],
+              ...saved.sections[subId],
+              artifacts: Array.isArray(saved.sections[subId].artifacts) ? saved.sections[subId].artifacts : [],
+              reflections: Array.isArray(saved.sections[subId].reflections)
+                ? saved.sections[subId].reflections
+                : base.sections[subId].reflections
+            };
+          }
+        });
+      }
+      portfolioState = base;
+    }
+
+    function scheduleSave() {
+      const badge = document.getElementById('storage-status-badge');
+      if (badge) badge.textContent = 'Saving...';
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(persistStateNow, 300);
+    }
+
+    async function persistStateNow() {
+      const serialized = JSON.stringify(portfolioState);
+      const bytes = new Blob([serialized]).size;
+      const sizeEl = document.getElementById('storage-size-text');
+      if (sizeEl) sizeEl.textContent = formatBytes(bytes);
+
+      let saved = false;
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.put(portfolioState, STATE_KEY);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+        saved = true;
+      } catch (e) {
+        try {
+          localStorage.setItem(STATE_KEY, serialized);
+          saved = true;
+        } catch (lsErr) {
+          showToast('Storage quota reached. Please export a JSON backup.', 'error');
+        }
+      }
+
+      const badge = document.getElementById('storage-status-badge');
+      if (badge) {
+        badge.textContent = saved ? 'Published & Saved' : 'Save Warning';
+      }
+
+      if (typeof window.__saveToCloud === 'function') {
+        window.__saveToCloud(portfolioState);
+      }
+    }
+
+    // Remote cloud state hydration handlers (for live published sites across browsers/devices)
+    window.__applyRemotePortfolioMeta = function(payloadStr) {
+      try {
+        const remote = JSON.parse(payloadStr);
+        if (!remote) return;
+        window.__cloudSync.isApplyingRemote = true;
+        if (remote.student) {
+          portfolioState.student = { ...portfolioState.student, ...remote.student };
+        }
+        if (remote.sections) {
+          Object.keys(remote.sections).forEach(subId => {
+            if (portfolioState.sections[subId]) {
+              portfolioState.sections[subId].reflections = remote.sections[subId].reflections || portfolioState.sections[subId].reflections;
+              portfolioState.sections[subId].personalStatement = remote.sections[subId].personalStatement || '';
+              portfolioState.sections[subId].cvExternalLink = remote.sections[subId].cvExternalLink || '';
+            }
+          });
+        }
+        populateStudentForm();
+        renderCourses();
+      } catch (e) {
+        console.warn('Error applying remote meta:', e);
+      } finally {
+        if (window.__cloudSync) window.__cloudSync.isApplyingRemote = false;
+      }
+    };
+
+    window.__applyRemoteArtifacts = function(remoteDocs) {
+      if (!Array.isArray(remoteDocs) || remoteDocs.length === 0) return;
+      try {
+        window.__cloudSync.isApplyingRemote = true;
+        const grouped = {};
+        remoteDocs.forEach(d => {
+          if (!d.payload) return;
+          const art = JSON.parse(d.payload);
+          if (!grouped[art.subId]) grouped[art.subId] = [];
+          grouped[art.subId].push(art);
+        });
+
+        Object.keys(grouped).forEach(subId => {
+          if (!portfolioState.sections[subId]) return;
+          grouped[subId].sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
+          const existingMap = new Map((portfolioState.sections[subId].artifacts || []).map(a => [a.id, a]));
+          grouped[subId].forEach(rArt => existingMap.set(rArt.id, rArt));
+          portfolioState.sections[subId].artifacts = Array.from(existingMap.values());
+        });
+
+        renderSubjectChips();
+        renderCourses();
+      } catch (e) {
+        console.warn('Error applying remote artifacts:', e);
+      } finally {
+        if (window.__cloudSync) window.__cloudSync.isApplyingRemote = false;
+      }
+    };
+
+    function togglePublishedViewMode(forceState) {
+      isPublishedViewerMode = typeof forceState === 'boolean' ? forceState : !isPublishedViewerMode;
+      const banner = document.getElementById('published-mode-banner');
+      const btn = document.getElementById('toggle-preview-mode-btn');
+      if (banner) banner.classList.toggle('hidden', !isPublishedViewerMode);
+      if (btn) {
+        btn.querySelector('span').textContent = isPublishedViewerMode ? 'Exit Visitor Preview' : 'Preview as Visitor';
+      }
+      renderCourses();
+      showToast(isPublishedViewerMode ? 'Viewing as Published Visitor (upload controls hidden)' : 'Returned to Edit Mode', 'info');
+    }
+
+    function exportPublishedStandaloneHTML() {
+      try {
+        const cloneDoc = document.documentElement.cloneNode(true);
+        // Clean transient UI states from clone
+        const modal = cloneDoc.querySelector('#preview-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+        const toastCont = cloneDoc.querySelector('#toast-container');
+        if (toastCont) toastCont.innerHTML = '';
+
+        // Embed complete portfolioState (including all uploaded image/PDF base64 dataUrls, 2x2 photo, and reflections)
+        const embeddedScript = cloneDoc.querySelector('#embedded-published-state');
+        if (embeddedScript) {
+          embeddedScript.textContent = JSON.stringify(portfolioState).replace(/<\/script>/gi, '<\\/script>');
+        }
+
+        const finalHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+        const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Mapua_SOM_YL1_Published_ePortfolio_${new Date().toISOString().split('T')[0]}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Published standalone website (.html) downloaded with all artifacts embedded!', 'success');
+      } catch (err) {
+        showToast('Could not generate standalone HTML file.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // RENDERING: DISCOVER PRINCIPLES, SUBJECT CHIPS & COURSE WORKSPACES
+    // =========================================================================
+    function renderDiscoverPrinciples() {
+      const container = document.getElementById('discover-drawer-body');
+      if (!container) return;
+
+      container.innerHTML = DISCOVER_PRINCIPLES.map(p => `
+        <div class="rounded-2xl p-4 border ${p.color} transition hover:shadow-xs">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-7 h-7 rounded-lg bg-white/80 border border-current/20 font-serif font-extrabold text-sm flex items-center justify-center shadow-2xs">
+              ${p.letter}
+            </span>
+            <h3 class="font-bold text-sm tracking-tight">${escapeHTML(p.name)}</h3>
+          </div>
+          <p class="text-xs leading-relaxed opacity-90">${escapeHTML(p.description)}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleDiscoverDrawer() {
+      discoverExpanded = !discoverExpanded;
+      const body = document.getElementById('discover-drawer-body');
+      const label = document.getElementById('discover-toggle-label');
+      const icon = document.getElementById('discover-toggle-icon');
+      if (body) body.classList.toggle('hidden', !discoverExpanded);
+      if (label) label.textContent = discoverExpanded ? 'Collapse Principles' : 'Expand Principles';
+      if (icon) icon.style.transform = discoverExpanded ? 'rotate(0deg)' : 'rotate(-90deg)';
+    }
+
+    function renderSubjectChips() {
+      const container = document.getElementById('subject-filter-chips');
+      if (!container) return;
+
+      const isAll = filterState.courseId === 'all';
+      let chipsHTML = COURSES_DATA.map(course => {
+        const isActive = filterState.courseId === course.id;
+        const artCount = course.subsections.reduce((sum, s) => sum + (portfolioState.sections[s.id]?.artifacts?.length || 0), 0);
+        return `
+          <button type="button" onclick="selectDedicatedCourse('${course.id}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-semibold border transition cursor-pointer ${
+            isActive
+              ? 'bg-mapua-red text-white border-mapua-red shadow-sm'
+              : 'bg-white text-stone-700 border-stone-300 hover:border-mapua-red hover:text-mapua-red'
+          }">
+            <span class="w-5 h-5 rounded-lg text-[11px] font-bold flex items-center justify-center ${
+              isActive ? 'bg-mapua-gold text-mapua-dark' : 'bg-mapua-sand text-stone-700'
+            }">${course.number}</span>
+            <span>${escapeHTML(course.shortTitle)}</span>
+            ${artCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isActive ? 'bg-white/20 text-white' : 'bg-mapua-red/10 text-mapua-red'}">${artCount}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      chipsHTML += `
+        <button type="button" onclick="selectDedicatedCourse('all')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-semibold border transition cursor-pointer ${
+          isAll
+            ? 'bg-stone-900 text-mapua-gold border-stone-900 shadow-sm'
+            : 'bg-mapua-ivory text-stone-600 border-stone-300 hover:border-stone-800 hover:text-stone-900'
+        }">
+          <span>View All (8)</span>
+        </button>
+      `;
+
+      container.innerHTML = chipsHTML;
+    }
+
+    function selectDedicatedCourse(courseId) {
+      filterState.courseId = courseId;
+      renderSubjectChips();
+      renderCourses();
+      const hub = document.getElementById('search-filter-hub');
+      if (hub) {
+        hub.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function handleFilterChange() {
+      const searchInput = document.getElementById('portfolio-search-input');
+      const discoverSelect = document.getElementById('discover-filter-select');
+      const statusSelect = document.getElementById('status-filter-select');
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      filterState.search = searchInput ? searchInput.value.trim() : '';
+      filterState.discover = discoverSelect ? discoverSelect.value : 'all';
+      filterState.status = statusSelect ? statusSelect.value : 'all';
+
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !filterState.search);
+      }
+
+      // If searching or filtering globally while on a single subject, automatically show all matching subjects
+      const hasGlobalQuery = filterState.search !== '' || filterState.discover !== 'all' || filterState.status !== 'all';
+      if (hasGlobalQuery && filterState.courseId !== 'all') {
+        filterState.courseId = 'all';
+        renderSubjectChips();
+      }
+
+      renderCourses();
+    }
+
+    function clearSearchInput() {
+      const searchInput = document.getElementById('portfolio-search-input');
+      if (searchInput) searchInput.value = '';
+      handleFilterChange();
+    }
+
+    function resetAllFilters() {
+      filterState = {
+        search: '',
+        courseId: 'anatomy-histology',
+        discover: 'all',
+        status: 'all'
+      };
+      const searchInput = document.getElementById('portfolio-search-input');
+      const discoverSelect = document.getElementById('discover-filter-select');
+      const statusSelect = document.getElementById('status-filter-select');
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      if (searchInput) searchInput.value = '';
+      if (discoverSelect) discoverSelect.value = 'all';
+      if (statusSelect) statusSelect.value = 'all';
+      if (clearBtn) clearBtn.classList.add('hidden');
+
+      renderSubjectChips();
+      renderCourses();
+    }
+
+    function courseMatchesFilters(course) {
+      if (filterState.courseId !== 'all' && course.id !== filterState.courseId) {
+        return false;
+      }
+
+      if (filterState.discover !== 'all') {
+        const hasPrinciple = course.subsections.some(sub => sub.discover.includes(filterState.discover));
+        if (!hasPrinciple) return false;
+      }
+
+      if (filterState.status !== 'all') {
+        const totalArts = course.subsections.reduce((sum, s) => sum + (portfolioState.sections[s.id]?.artifacts?.length || 0), 0);
+        const totalRefl = course.subsections.reduce((sum, s) => {
+          const st = portfolioState.sections[s.id];
+          const filledPrompts = (st?.reflections || []).filter(r => r && r.trim().length > 0).length;
+          const hasPS = st?.personalStatement && st.personalStatement.trim().length > 0 ? 1 : 0;
+          return sum + filledPrompts + hasPS;
+        }, 0);
+
+        if (filterState.status === 'has-artifacts' && totalArts === 0) return false;
+        if (filterState.status === 'has-reflections' && totalRefl === 0) return false;
+        if (filterState.status === 'needs-attention' && (totalArts > 0 && totalRefl > 0)) return false;
+      }
+
+      if (filterState.search) {
+        const q = filterState.search.toLowerCase();
+        const haystacks = [
+          course.title,
+          course.tagline,
+          ...course.subsections.flatMap(sub => {
+            const st = portfolioState.sections[sub.id] || {};
+            return [
+              sub.sectionTitle,
+              sub.description,
+              ...sub.discover,
+              ...sub.prompts,
+              ...(st.reflections || []),
+              st.personalStatement || '',
+              ...(st.artifacts || []).map(a => `${a.name} ${a.caption || ''}`)
+            ];
+          })
+        ].join(' ').toLowerCase();
+
+        if (!haystacks.includes(q)) return false;
+      }
+
+      return true;
+    }
+
+    function renderCourses() {
+      const container = document.getElementById('courses-container');
+      const counterEl = document.getElementById('filter-match-counter');
+      if (!container) return;
+
+      const visibleCourses = COURSES_DATA.filter(courseMatchesFilters);
+
+      if (counterEl) {
+        if (filterState.courseId !== 'all' && visibleCourses.length === 1) {
+          counterEl.textContent = `Dedicated Workspace: Subject ${visibleCourses[0].number} of 8`;
+        } else {
+          counterEl.textContent = `Showing ${visibleCourses.length} of ${COURSES_DATA.length} Subjects`;
+        }
+      }
+
+      if (visibleCourses.length === 0) {
+        container.innerHTML = `
+          <div class="glass-card rounded-3xl border border-stone-200 p-12 text-center shadow-editorial">
+            <div class="w-14 h-14 rounded-2xl bg-mapua-red/10 text-mapua-red flex items-center justify-center mx-auto mb-4">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-bold font-serif text-stone-900">No Matching Subject Sections Found</h3>
+            <p class="text-xs sm:text-sm text-stone-500 max-w-md mx-auto mt-1.5">No Year 1 courses matched your current search term or filter selection.</p>
+            <button type="button" onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-mapua-red hover:bg-mapua-dark text-white text-xs font-semibold transition">
+              Reset Filters &amp; Return to Subject 1
+            </button>
+          </div>
+        `;
+        updateTelemetry();
+        return;
+      }
+
+      container.innerHTML = visibleCourses.map(course => {
+        const courseIndex = COURSES_DATA.findIndex(c => c.id === course.id);
+        const prevCourse = courseIndex > 0 ? COURSES_DATA[courseIndex - 1] : null;
+        const nextCourse = courseIndex < COURSES_DATA.length - 1 ? COURSES_DATA[courseIndex + 1] : null;
+
+        const totalArtifacts = course.subsections.reduce((sum, s) => sum + (portfolioState.sections[s.id]?.artifacts?.length || 0), 0);
+        const activeSubId = portfolioState.activeCourseTabs[course.id] || course.subsections[0].id;
+
+        const subTabsHTML = course.subsections.length > 1 ? `
+          <div class="px-6 pt-4 pb-3 bg-mapua-ivory/90 border-b border-stone-200/80 flex flex-wrap items-center gap-2 no-print">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mr-1">Sub-Sections:</span>
+            ${course.subsections.map(sub => {
+              const isTabActive = sub.id === activeSubId;
+              const subArtCount = portfolioState.sections[sub.id]?.artifacts?.length || 0;
+              return `
+                <button type="button" onclick="switchCourseSubTab('${course.id}', '${sub.id}')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                  isTabActive
+                    ? 'bg-mapua-red text-white border-mapua-red shadow-xs'
+                    : 'bg-white text-stone-700 border-stone-300 hover:border-mapua-red hover:text-mapua-red'
+                }">
+                  <span>${escapeHTML(sub.tabLabel || sub.sectionTitle)}</span>
+                  <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${isTabActive ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-600'}">${subArtCount}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        const subsectionsHTML = course.subsections.map(sub => {
+          const isHidden = course.subsections.length > 1 && sub.id !== activeSubId;
+          return renderSubsectionHTML(course, sub, isHidden);
+        }).join('');
+
+        return `
+          <article id="course-${course.id}" data-course-id="${course.id}" class="course-card glass-card rounded-3xl shadow-editorial border border-stone-200/90 overflow-hidden print-break-inside-avoid">
+            <!-- Course Header -->
+            <div class="relative px-6 py-5 bg-gradient-to-r from-[#241918] via-[#3A1618] to-[#591116] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-mapua-gold overflow-hidden">
+              <div class="absolute right-0 top-0 bottom-0 w-48 bg-gradient-to-l from-mapua-gold/10 to-transparent pointer-events-none"></div>
+              <div class="flex items-center gap-4 relative z-10">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-mapua-red to-mapua-dark text-mapua-gold border border-mapua-gold/60 font-serif font-bold text-lg flex items-center justify-center shrink-0 shadow-md">
+                  ${course.number}
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-mapua-gold">Subject ${course.number} of 8</span>
+                    <span class="text-white/30">•</span>
+                    <span class="text-[11px] text-amber-100/80 hidden md:inline">${escapeHTML(course.tagline || '')}</span>
+                  </div>
+                  <h3 class="text-xl sm:text-2xl font-bold font-serif tracking-tight text-white mt-0.5 flex items-center gap-2.5">
+                    <svg class="w-5 h-5 text-mapua-gold shrink-0 hidden sm:inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="${course.iconPath || ''}"/></svg>
+                    <span>${escapeHTML(course.title)}</span>
+                  </h3>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 text-xs text-amber-100 relative z-10">
+                <span id="course-artifact-count-${course.id}" class="px-3 py-1.5 rounded-xl bg-black/25 border border-mapua-gold/30 font-semibold">${totalArtifacts} Artifact${totalArtifacts === 1 ? '' : 's'}</span>
+              </div>
+            </div>
+
+            ${subTabsHTML}
+
+            <div class="divide-y divide-stone-200">
+              ${subsectionsHTML}
+            </div>
+
+            <!-- Dedicated Subject Footer Navigation -->
+            <div class="px-6 py-4 bg-gradient-to-r from-mapua-ivory via-white to-mapua-ivory border-t border-stone-200/80 flex items-center justify-between gap-3 no-print">
+              ${prevCourse ? `
+                <button type="button" onclick="selectDedicatedCourse('${prevCourse.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-stone-300 hover:border-mapua-red text-xs font-semibold text-stone-700 hover:text-mapua-red transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                  <span>Previous: ${escapeHTML(prevCourse.shortTitle)}</span>
+                </button>
+              ` : `<div></div>`}
+
+              ${nextCourse ? `
+                <button type="button" onclick="selectDedicatedCourse('${nextCourse.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-mapua-red hover:bg-mapua-dark text-white text-xs font-semibold shadow-xs transition">
+                  <span>Next: ${escapeHTML(nextCourse.shortTitle)}</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              ` : `
+                <a href="#export-controls" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-mapua-gold text-xs font-semibold shadow-xs transition">
+                  <span>Proceed to Export &amp; Print</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </a>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateTelemetry();
+    }
+
+    function switchCourseSubTab(courseId, subId) {
+      portfolioState.activeCourseTabs[courseId] = subId;
+      scheduleSave();
+      renderCourses();
+    }
+
+    function renderSubsectionHTML(course, sub, isHidden) {
+      const subState = portfolioState.sections[sub.id] || {
+        artifacts: [],
+        reflections: sub.prompts.map(() => ''),
+        personalStatement: '',
+        cvExternalLink: ''
+      };
+
+      const discoverBadges = sub.discover.map(name => {
+        const info = DISCOVER_PRINCIPLES.find(d => d.name === name);
+        const cls = info ? info.badge : 'bg-stone-100 text-stone-700 border-stone-200';
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${cls}">${escapeHTML(name)}</span>`;
+      }).join('');
+
+      const artifactsHTML = subState.artifacts.length > 0
+        ? subState.artifacts.map((art, idx) => renderArtifactCardHTML(sub.id, art, idx, subState.artifacts.length)).join('')
+        : `<div class="col-span-full text-center py-6 px-4 rounded-2xl bg-stone-50/80 border border-stone-200/70 text-xs text-stone-500">No artifacts uploaded yet for this section.</div>`;
+
+      // Special CV & Personal Statement block for Section 6C
+      const specialCVBlock = sub.isSpecialCVSection ? (() => {
+        const psText = subState.personalStatement || '';
+        const reflCombined = (subState.reflections || []).join(' ');
+        const totalWords = countWords(`${psText} ${reflCombined}`);
+        const inRange = totalWords >= 250 && totalWords <= 300;
+        const badgeStyle = totalWords === 0
+          ? 'bg-stone-100 text-stone-600 border-stone-200'
+          : inRange
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : 'bg-amber-50 text-amber-800 border-amber-200';
+
+        return `
+          <div class="mb-6 p-5 rounded-2xl bg-gradient-to-br from-amber-50/70 via-white to-mapua-ivory border border-amber-200/80 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Section 6C Requirement</span>
+                <h5 class="text-sm font-bold text-stone-900">Curriculum Vitae Link &amp; Personal Statement</h5>
+              </div>
+              <a href="${sub.sampleCvUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-amber-300 hover:border-mapua-red text-xs font-semibold text-mapua-red transition self-start">
+                <span>View Sample CV Template</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Google Drive / Portfolio CV Link (Optional alongside direct upload)</label>
+              <input type="url" ${isPublishedViewerMode ? 'readonly' : ''} value="${escapeHTML(subState.cvExternalLink || '')}" placeholder="https://drive.google.com/..." oninput="updateSpecialField('${sub.id}', 'cvExternalLink', this.value)" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label class="text-xs font-semibold text-stone-700">Personal Statement Narrative</label>
+                <span id="cv-word-badge-${sub.id}" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyle}">
+                  ${totalWords} / 250–300 words (inclusive of reflection)
+                </span>
+              </div>
+              <textarea rows="5" ${isPublishedViewerMode ? 'readonly' : ''} placeholder="Articulate your core values, career goals, and aspirations as a future physician..." oninput="updateSpecialField('${sub.id}', 'personalStatement', this.value)" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm text-stone-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red">${escapeHTML(psText)}</textarea>
+            </div>
+          </div>
+        `;
+      })() : '';
+
+      const promptsHTML = sub.prompts.map((promptText, pIdx) => {
+        const answer = (subState.reflections && subState.reflections[pIdx]) || '';
+        const wCount = countWords(answer);
+        return `
+          <div class="bg-white rounded-2xl p-4 border border-stone-200/90 shadow-2xs">
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <label for="refl-${sub.id}-${pIdx}" class="text-xs sm:text-sm font-bold text-stone-800 leading-snug flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded-md bg-mapua-red/10 text-mapua-red text-[10px] font-extrabold shrink-0 mt-0.5">Q${pIdx + 1}</span>
+                <span>${escapeHTML(promptText)}</span>
+              </label>
+              <span id="word-count-${sub.id}-${pIdx}" class="text-[11px] font-mono text-stone-400 shrink-0 mt-0.5">${wCount} words</span>
+            </div>
+            <textarea id="refl-${sub.id}-${pIdx}" rows="3" ${isPublishedViewerMode ? 'readonly' : ''} placeholder="${isPublishedViewerMode ? 'No reflection entered.' : 'Write your reflection for this guided question...'}" oninput="updateReflection('${sub.id}', ${pIdx}, this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-mapua-ivory/40 focus:bg-white text-xs sm:text-sm text-stone-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-mapua-red/25 focus:border-mapua-red transition">${escapeHTML(answer)}</textarea>
+          </div>
+        `;
+      }).join('');
+
+      const uploaderControlsHTML = isPublishedViewerMode ? '' : `
+        <!-- Drag & Drop Upload Zone -->
+        <div
+          id="dropzone-${sub.id}"
+          ondragover="handleDragOver(event, '${sub.id}')"
+          ondragleave="handleDragLeave(event, '${sub.id}')"
+          ondrop="handleFileDrop(event, '${sub.id}')"
+          onclick="document.getElementById('file-input-${sub.id}').click()"
+          class="rounded-2xl border-2 border-dashed border-stone-300 hover:border-mapua-red bg-mapua-ivory/70 hover:bg-red-50/30 p-6 text-center cursor-pointer transition no-print group"
+        >
+          <div class="w-11 h-11 rounded-2xl bg-white border border-stone-200 text-mapua-red flex items-center justify-center mx-auto mb-2.5 shadow-2xs group-hover:scale-105 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-stone-800">Drop files here or <span class="text-mapua-red underline">browse device</span></p>
+          <p class="text-[11px] text-stone-500 mt-1">Supports Images (PNG, JPG, WebP), PDFs, Word, PowerPoint, &amp; Videos</p>
+          <input id="file-input-${sub.id}" type="file" multiple class="hidden" onchange="handleFileInput(event, '${sub.id}')" />
+        </div>
+
+        <!-- Add External URL / Google Drive Artifact -->
+        <div class="flex flex-col sm:flex-row gap-2 no-print">
+          <input id="link-title-${sub.id}" type="text" placeholder="Artifact title (e.g., Pathway Diagram)" class="sm:w-1/3 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs text-stone-800 focus:outline-none focus:border-mapua-red" />
+          <input id="link-url-${sub.id}" type="url" placeholder="Paste Google Drive / Canva / YouTube link..." class="flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs text-stone-800 focus:outline-none focus:border-mapua-red" />
+          <button type="button" onclick="addExternalLinkArtifact('${sub.id}')" class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold shrink-0 transition">
+            + Add Link
+          </button>
+        </div>
+      `;
+
+      return `
+        <div id="subsection-${sub.id}" class="p-6 sm:p-8 ${isHidden ? 'hidden' : ''}">
+          <!-- Sub-section Title & DISCOVER Tags -->
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-stone-200/80">
+            <div class="max-w-3xl">
+              <div class="text-[11px] font-bold uppercase tracking-widest text-mapua-red">ePortfolio Section</div>
+              <h4 class="text-lg sm:text-xl font-bold font-serif text-stone-900 mt-0.5">${escapeHTML(sub.sectionTitle)}</h4>
+              <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">${escapeHTML(sub.description)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 mr-1">DISCOVER:</span>
+              ${discoverBadges}
+            </div>
+          </div>
+
+          <!-- Two-Column Workspace: Direct Artifact Uploader (Left) + Guided Reflections (Right) -->
+          <div class="mt-6 grid grid-cols-1 xl:grid-cols-12 gap-7">
+            <!-- Learning Artifacts Uploader & Gallery -->
+            <div class="xl:col-span-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h5 class="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center gap-2">
+                  <svg class="w-4 h-4 text-mapua-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                  <span>Learning Artifacts (${subState.artifacts.length})</span>
+                </h5>
+              </div>
+
+              ${uploaderControlsHTML}
+
+              <!-- Uploaded Artifacts Grid -->
+              <div id="artifacts-grid-${sub.id}" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                ${artifactsHTML}
+              </div>
+            </div>
+
+            <!-- Guided Reflection Prompts -->
+            <div class="xl:col-span-6 space-y-4">
+              <h5 class="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center gap-2">
+                <svg class="w-4 h-4 text-mapua-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                <span>Guided Reflection Questions</span>
+              </h5>
+
+              ${specialCVBlock}
+
+              <div class="space-y-3.5">
+                ${promptsHTML}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderArtifactCardHTML(subId, art, idx, total) {
+      const isLink = art.kind === 'link';
+      const isImg = !isLink && art.mimeType && art.mimeType.startsWith('image/');
+      const isPdf = !isLink && (art.mimeType === 'application/pdf' || (art.name && art.name.toLowerCase().endsWith('.pdf')));
+
+      let thumbHTML = '';
+      if (isImg) {
+        thumbHTML = `<img src="${art.dataUrl}" alt="${escapeHTML(art.name)}" class="w-full h-32 object-cover bg-stone-100" />`;
+      } else if (isPdf) {
+        thumbHTML = `
+          <div class="w-full h-32 bg-gradient-to-br from-red-50 to-rose-100/70 flex flex-col items-center justify-center text-mapua-red">
+            <svg class="w-9 h-9 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider">PDF Document</span>
+          </div>
+        `;
+      } else if (isLink) {
+        thumbHTML = `
+          <div class="w-full h-32 bg-gradient-to-br from-sky-50 to-indigo-100/70 flex flex-col items-center justify-center text-sky-700">
+            <svg class="w-9 h-9 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider">External Resource</span>
+          </div>
+        `;
+      } else {
+        const ext = (art.name || 'FILE').split('.').pop().toUpperCase();
+        thumbHTML = `
+          <div class="w-full h-32 bg-gradient-to-br from-amber-50 to-stone-100 flex flex-col items-center justify-center text-amber-800">
+            <svg class="w-9 h-9 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider">${escapeHTML(ext)} File</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-2xs flex flex-col group">
+          <div onclick="openPreviewModal('${subId}', '${art.id}')" class="relative cursor-pointer overflow-hidden border-b border-stone-200/80">
+            ${thumbHTML}
+            <div class="absolute inset-0 bg-stone-950/0 group-hover:bg-stone-950/35 transition flex items-center justify-center opacity-0 group-hover:opacity-100 no-print">
+              <span class="px-3 py-1.5 rounded-xl bg-white text-stone-900 text-[11px] font-bold shadow-md">Preview Artifact</span>
+            </div>
+          </div>
+
+          <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <input
+                type="text"
+                ${isPublishedViewerMode ? 'readonly' : ''}
+                value="${escapeHTML(art.caption || art.name || '')}"
+                placeholder="Add caption or title..."
+                oninput="updateArtifactCaption('${subId}', '${art.id}', this.value)"
+                class="w-full text-xs font-bold text-stone-800 bg-transparent border-b border-transparent ${isPublishedViewerMode ? '' : 'hover:border-stone-300 focus:border-mapua-red'} focus:outline-none pb-0.5 truncate"
+              />
+              <div class="text-[10px] text-stone-400 truncate mt-1">
+                ${isLink ? escapeHTML(art.url) : `${escapeHTML(art.name)} • ${formatBytes(art.size || 0)}`}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1.5 border-t border-stone-100 no-print">
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="openPreviewModal('${subId}', '${art.id}')" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-mapua-red hover:text-white text-[11px] font-semibold text-stone-700 transition">
+                  View Artifact
+                </button>
+                ${!isPublishedViewerMode && idx > 0 ? `<button type="button" onclick="moveArtifact('${subId}', ${idx}, -1)" title="Move left" class="p-1 rounded-lg hover:bg-stone-100 text-stone-500 text-xs">←</button>` : ''}
+                ${!isPublishedViewerMode && idx < total - 1 ? `<button type="button" onclick="moveArtifact('${subId}', ${idx}, 1)" title="Move right" class="p-1 rounded-lg hover:bg-stone-100 text-stone-500 text-xs">→</button>` : ''}
+              </div>
+              ${isPublishedViewerMode ? '' : `
+                <button type="button" onclick="deleteArtifact('${subId}', '${art.id}')" class="p-1 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 transition" title="Delete artifact">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // ARTIFACT UPLOAD, LINK & STATE MUTATION HANDLERS
+    // =========================================================================
+    function handleDragOver(e, subId) {
+      e.preventDefault();
+      e.stopPropagation();
+      const dz = document.getElementById(`dropzone-${subId}`);
+      if (dz) dz.classList.add('dropzone-active');
+    }
+
+    function handleDragLeave(e, subId) {
+      e.preventDefault();
+      e.stopPropagation();
+      const dz = document.getElementById(`dropzone-${subId}`);
+      if (dz) dz.classList.remove('dropzone-active');
+    }
+
+    function handleFileDrop(e, subId) {
+      e.preventDefault();
+      e.stopPropagation();
+      const dz = document.getElementById(`dropzone-${subId}`);
+      if (dz) dz.classList.remove('dropzone-active');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        processUploadedFiles(subId, e.dataTransfer.files);
+      }
+    }
+
+    function handleFileInput(e, subId) {
+      if (e.target && e.target.files && e.target.files.length > 0) {
+        processUploadedFiles(subId, e.target.files);
+        e.target.value = '';
+      }
+    }
+
+    function processUploadedFiles(subId, fileList) {
+      const files = Array.from(fileList);
+      let processed = 0;
+
+      files.forEach(file => {
+        if (file.size > 25 * 1024 * 1024) {
+          showToast(`"${file.name}" exceeds 25 MB limit.`, 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const artifact = {
+            id: 'art_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+            kind: 'file',
+            name: file.name,
+            caption: file.name.replace(/\.[^/.]+$/, ''),
+            mimeType: file.type || 'application/octet-stream',
+            size: file.size,
+            dataUrl: ev.target.result,
+            uploadedAt: new Date().toISOString()
+          };
+          portfolioState.sections[subId].artifacts.push(artifact);
+          processed++;
+          if (processed === files.length) {
+            scheduleSave();
+            renderSubjectChips();
+            renderCourses();
+            showToast(`Uploaded ${processed} artifact${processed > 1 ? 's' : ''}!`, 'success');
+          }
+        };
+        reader.onerror = () => {
+          showToast(`Failed to read "${file.name}".`, 'error');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function addExternalLinkArtifact(subId) {
+      const titleInput = document.getElementById(`link-title-${subId}`);
+      const urlInput = document.getElementById(`link-url-${subId}`);
+      if (!urlInput) return;
+
+      const rawUrl = urlInput.value.trim();
+      if (!rawUrl) {
+        showToast('Please enter a valid URL first.', 'error');
+        return;
+      }
+
+      const safeUrl = sanitizeUrl(rawUrl);
+      const title = (titleInput && titleInput.value.trim()) || safeUrl;
+
+      portfolioState.sections[subId].artifacts.push({
+        id: 'link_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+        kind: 'link',
+        name: title,
+        caption: title,
+        url: safeUrl,
+        uploadedAt: new Date().toISOString()
+      });
+
+      if (titleInput) titleInput.value = '';
+      urlInput.value = '';
+
+      scheduleSave();
+      renderSubjectChips();
+      renderCourses();
+      showToast('External artifact link added!', 'success');
+    }
+
+    function updateArtifactCaption(subId, artifactId, newCaption) {
+      const sub = portfolioState.sections[subId];
+      if (!sub) return;
+      const art = sub.artifacts.find(a => a.id === artifactId);
+      if (art) {
+        art.caption = newCaption;
+        scheduleSave();
+      }
+    }
+
+    function deleteArtifact(subId, artifactId) {
+      const sub = portfolioState.sections[subId];
+      if (!sub) return;
+      sub.artifacts = sub.artifacts.filter(a => a.id !== artifactId);
+      if (typeof window.__deleteFromCloudArtifact === 'function') {
+        window.__deleteFromCloudArtifact(artifactId);
+      }
+      scheduleSave();
+      renderSubjectChips();
+      renderCourses();
+      showToast('Artifact removed.', 'info');
+    }
+
+    function moveArtifact(subId, idx, dir) {
+      const sub = portfolioState.sections[subId];
+      if (!sub) return;
+      const targetIdx = idx + dir;
+      if (targetIdx < 0 || targetIdx >= sub.artifacts.length) return;
+      const temp = sub.artifacts[idx];
+      sub.artifacts[idx] = sub.artifacts[targetIdx];
+      sub.artifacts[targetIdx] = temp;
+      scheduleSave();
+      renderCourses();
+    }
+
+    function updateReflection(subId, promptIdx, value) {
+      if (!portfolioState.sections[subId]) return;
+      portfolioState.sections[subId].reflections[promptIdx] = value;
+      scheduleSave();
+
+      const wcEl = document.getElementById(`word-count-${subId}-${promptIdx}`);
+      if (wcEl) wcEl.textContent = `${countWords(value)} words`;
+
+      if (subId === 'mep-cv-ps') {
+        updateCVWordBadge(subId);
+      }
+      updateTelemetry();
+    }
+
+    function updateSpecialField(subId, field, value) {
+      if (!portfolioState.sections[subId]) return;
+      portfolioState.sections[subId][field] = value;
+      scheduleSave();
+
+      if (field === 'personalStatement') {
+        updateCVWordBadge(subId);
+      }
+      updateTelemetry();
+    }
+
+    function updateCVWordBadge(subId) {
+      const badge = document.getElementById(`cv-word-badge-${subId}`);
+      if (!badge) return;
+      const st = portfolioState.sections[subId];
+      const psText = st.personalStatement || '';
+      const reflCombined = (st.reflections || []).join(' ');
+      const totalWords = countWords(`${psText} ${reflCombined}`);
+      const inRange = totalWords >= 250 && totalWords <= 300;
+
+      badge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+        totalWords === 0
+          ? 'bg-stone-100 text-stone-600 border-stone-200'
+          : inRange
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : 'bg-amber-50 text-amber-800 border-amber-200'
+      }`;
+      badge.textContent = `${totalWords} / 250–300 words (inclusive of reflection)`;
+    }
+
+    // =========================================================================
+    // STUDENT PROFILE & PHOTO HANDLERS
+    // =========================================================================
+    function populateStudentForm() {
+      const s = portfolioState.student;
+      const fields = ['fullName', 'studentNumber', 'yearLevel', 'email', 'dateSubmitted'];
+      fields.forEach(f => {
+        const el = document.getElementById(`student-${f}`);
+        if (el) el.value = s[f] || '';
+      });
+
+      const heroName = document.getElementById('hero-student-name');
+      if (heroName) heroName.textContent = s.fullName || 'Year 1 Medical Student';
+
+      const img = document.getElementById('student-photo-img');
+      const placeholder = document.getElementById('student-photo-placeholder');
+      const removeBtn = document.getElementById('remove-photo-btn');
+
+      if (s.photoDataUrl && img && placeholder) {
+        img.src = s.photoDataUrl;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        if (removeBtn) removeBtn.classList.remove('hidden');
+      } else if (img && placeholder) {
+        img.src = '';
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        if (removeBtn) removeBtn.classList.add('hidden');
+      }
+    }
+
+    function updateStudentField(field, value) {
+      portfolioState.student[field] = value;
+      if (field === 'fullName') {
+        const heroName = document.getElementById('hero-student-name');
+        if (heroName) heroName.textContent = value.trim() || 'Year 1 Medical Student';
+      }
+      scheduleSave();
+    }
+
+    function handleStudentPhotoUpload(e) {
+      const file = e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        portfolioState.student.photoDataUrl = ev.target.result;
+        populateStudentForm();
+        scheduleSave();
+        showToast('2 × 2 Student Photo updated!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeStudentPhoto() {
+      portfolioState.student.photoDataUrl = '';
+      populateStudentForm();
+      scheduleSave();
+      showToast('2 × 2 Student Photo removed.', 'info');
+    }
+
+    // =========================================================================
+    // TELEMETRY, EXPORT / IMPORT & RESET
+    // =========================================================================
+    function updateTelemetry() {
+      let totalArtifacts = 0;
+
+      COURSES_DATA.forEach(course => {
+        course.subsections.forEach(sub => {
+          const st = portfolioState.sections[sub.id];
+          if (st) {
+            totalArtifacts += (st.artifacts || []).length;
+          }
+        });
+      });
+
+      const statArtEl = document.getElementById('stat-artifacts');
+      if (statArtEl) statArtEl.textContent = totalArtifacts;
+
+      // Calculate completion percentage across all 12 subsections
+      const totalSubsections = Object.keys(portfolioState.sections).length;
+      let completedSubsections = 0;
+      Object.values(portfolioState.sections).forEach(st => {
+        const hasArt = (st.artifacts || []).length > 0;
+        const hasRefl = (st.reflections || []).some(r => r && r.trim().length > 0);
+        if (hasArt || hasRefl) completedSubsections++;
+      });
+
+      const pct = totalSubsections > 0 ? Math.round((completedSubsections / totalSubsections) * 100) : 0;
+      const progText = document.getElementById('nav-progress-text');
+      const progBar = document.getElementById('nav-progress-bar');
+      if (progText) progText.textContent = `${pct}%`;
+      if (progBar) progBar.style.width = `${pct}%`;
+    }
+
+    function exportPortfolioJSON() {
+      const dataStr = JSON.stringify(portfolioState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Mapua_SOM_YL1_ePortfolio_${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('ePortfolio JSON backup downloaded!', 'success');
+    }
+
+    function importPortfolioJSON(e) {
+      const file = e.target && e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          mergeLoadedState(parsed);
+          populateStudentForm();
+          renderSubjectChips();
+          renderCourses();
+          persistStateNow();
+          showToast('ePortfolio JSON restored successfully!', 'success');
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function confirmResetPortfolio() {
+      // Custom non-blocking confirmation toast/banner instead of browser confirm()
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const box = document.createElement('div');
+      box.className = 'pointer-events-auto bg-stone-900 text-white border border-red-400/50 rounded-2xl p-4 shadow-2xl max-w-xs space-y-3';
+      box.innerHTML = `
+        <p class="text-xs font-semibold leading-relaxed">Reset all uploaded artifacts and reflections back to a blank template?</p>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" class="px-3 py-1.5 rounded-xl bg-stone-700 hover:bg-stone-600 text-xs font-semibold" onclick="this.closest('div.pointer-events-auto').remove()">Cancel</button>
+          <button type="button" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-semibold" onclick="executePortfolioReset(); this.closest('div.pointer-events-auto').remove()">Yes, Reset</button>
+        </div>
+      `;
+      container.appendChild(box);
+    }
+
+    function executePortfolioReset() {
+      portfolioState = createDefaultState();
+      populateStudentForm();
+      renderSubjectChips();
+      renderCourses();
+      persistStateNow();
+      showToast('Portfolio reset to clean template.', 'info');
+    }
+
+    // =========================================================================
+    // LIGHTBOX / MODAL PREVIEW & TOAST NOTIFICATIONS
+    // =========================================================================
+    let activeObjectUrl = null;
+
+    function openPreviewModal(subId, artifactId) {
+      const sub = portfolioState.sections[subId];
+      if (!sub) return;
+      const art = sub.artifacts.find(a => a.id === artifactId);
+      if (!art) return;
+
+      const modal = document.getElementById('preview-modal');
+      const badge = document.getElementById('modal-badge');
+      const title = document.getElementById('modal-title');
+      const body = document.getElementById('modal-body');
+      const dlBtn = document.getElementById('modal-download-btn');
+
+      if (!modal || !badge || !title || !body || !dlBtn) return;
+
+      if (activeObjectUrl) {
+        URL.revokeObjectURL(activeObjectUrl);
+        activeObjectUrl = null;
+      }
+
+      title.textContent = art.caption || art.name || 'Artifact Preview';
+
+      if (art.kind === 'link') {
+        badge.textContent = 'EXTERNAL LINK';
+        dlBtn.classList.add('hidden');
+        const safeUrl = sanitizeUrl(art.url);
+        body.innerHTML = `
+          <div class="text-center max-w-md p-6 bg-white rounded-2xl border border-stone-200 shadow-xs">
+            <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            </div>
+            <h4 class="text-base font-bold text-stone-900 mb-1">${escapeHTML(art.caption || art.name)}</h4>
+            <p class="text-xs text-stone-500 break-all mb-4">${escapeHTML(safeUrl)}</p>
+            <a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-mapua-red hover:bg-mapua-dark text-white text-xs font-semibold transition">
+              Open Link in New Tab
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        `;
+      } else {
+        const isImg = art.mimeType && art.mimeType.startsWith('image/');
+        const isPdf = art.mimeType === 'application/pdf' || (art.name && art.name.toLowerCase().endsWith('.pdf'));
+        badge.textContent = isImg ? 'IMAGE' : isPdf ? 'PDF DOCUMENT' : 'DOCUMENT';
+
+        dlBtn.href = art.dataUrl || '#';
+        dlBtn.download = art.name || 'artifact';
+        dlBtn.classList.remove('hidden');
+
+        if (isImg) {
+          body.innerHTML = `<img src="${art.dataUrl}" alt="${escapeHTML(art.name)}" class="max-w-full max-h-[72vh] rounded-xl shadow-md object-contain" />`;
+        } else if (isPdf) {
+          try {
+            const parts = art.dataUrl.split(',');
+            const byteString = atob(parts[1]);
+            const ab = new ArrayBuffer(byteString.length);
+            const ia = new Uint8Array(ab);
+            for (let i = 0; i < byteString.length; i++) {
+              ia[i] = byteString.charCodeAt(i);
+            }
+            const blob = new Blob([ab], { type: 'application/pdf' });
+            activeObjectUrl = URL.createObjectURL(blob);
+            body.innerHTML = `<iframe src="${activeObjectUrl}" class="w-full h-[72vh] rounded-xl border border-stone-200 bg-white" title="${escapeHTML(art.name)}"></iframe>`;
+          } catch (e) {
+            body.innerHTML = `<embed src="${art.dataUrl}" type="application/pdf" class="w-full h-[72vh] rounded-xl bg-white" />`;
+          }
+        } else {
+          body.innerHTML = `
+            <div class="text-center max-w-md p-6 bg-white rounded-2xl border border-stone-200 shadow-xs">
+              <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mx-auto mb-3 font-bold text-sm uppercase">
+                ${escapeHTML((art.name || 'FILE').split('.').pop())}
+              </div>
+              <h4 class="text-base font-bold text-stone-900 mb-1">${escapeHTML(art.name)}</h4>
+              <p class="text-xs text-stone-500 mb-4">Size: ${formatBytes(art.size || 0)} • Direct inline preview is unavailable for this file format.</p>
+              <a href="${art.dataUrl}" download="${escapeHTML(art.name)}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition">
+                Download File to View
+              </a>
+            </div>
+          `;
+        }
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      const body = document.getElementById('modal-body');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      if (body) {
+        body.innerHTML = '';
+      }
+      if (activeObjectUrl) {
+        URL.revokeObjectURL(activeObjectUrl);
+        activeObjectUrl = null;
+      }
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('preview-modal');
+        if (modal && !modal.classList.contains('hidden')) {
+          closePreviewModal();
+        }
+      }
+    });
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = {
+        success: 'bg-emerald-950/95 text-emerald-100 border-emerald-500/40',
+        error: 'bg-red-950/95 text-red-100 border-red-500/40',
+        info: 'bg-stone-900/95 text-amber-50 border-mapua-gold/40'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs font-medium backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full shrink-0 ${type === 'error' ? 'bg-red-400' : type === 'success' ? 'bg-emerald-400' : 'bg-mapua-gold'}"></span>
+        <span>${escapeHTML(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // UTILITY FUNCTIONS & BOOTSTRAP
+    // =========================================================================
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url) {
+      if (!url) return '#';
+      const trimmed = url.trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function countWords(text) {
+      if (!text || !text.trim()) return 0;
+      return text.trim().split(/\s+/).length;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 KB';
+      const k = 1024;
+      const sizes = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadStateFromStorage();
+      if (isPublishedViewerMode) {
+        const banner = document.getElementById('published-mode-banner');
+        const btn = document.getElementById('toggle-preview-mode-btn');
+        if (banner) banner.classList.remove('hidden');
+        if (btn && btn.querySelector('span')) btn.querySelector('span').textContent = 'Exit Visitor Preview';
+      }
+      renderDiscoverPrinciples();
+      populateStudentForm();
+      renderSubjectChips();
+      renderCourses();
+      persistStateNow();
+    });
+  </script>
+</body>
+</html>
